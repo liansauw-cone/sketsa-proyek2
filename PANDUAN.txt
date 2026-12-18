@@ -1,0 +1,74 @@
+FOTO SKETSA PROYEK – PANDUAN PWA DAN APK
+=========================================
+
+Isi folder:
+  index.html        aplikasinya
+  manifest.json     nama, warna, dan ikon aplikasi
+  sw.js             agar aplikasi bisa dibuka tanpa internet
+  icons/            ikon aplikasi (biasa dan "maskable" untuk Android)
+  .nojekyll         file kosong, biarkan saja (perlu untuk GitHub Pages)
+
+
+LANGKAH 1 – UNGGAH KE GITHUB PAGES
+----------------------------------
+1. Buka github.com, lalu buat repository baru bernama: sketsa-proyek
+   (pilih Public).
+2. Klik "Add file" > "Upload files". Unggah SEMUA isi folder ini,
+   termasuk folder icons. File harus ada di halaman utama repo,
+   bukan di dalam subfolder lain.
+   Catatan: .nojekyll kadang tersembunyi di HP. Kalau tidak ikut
+   terunggah, buat lewat "Add file" > "Create new file", beri nama
+   .nojekyll, biarkan kosong, lalu Commit.
+3. Buka Settings > Pages > Source: "Deploy from a branch",
+   Branch: main, folder: / (root), lalu Save.
+4. Tunggu 1–2 menit. Aplikasi bisa dibuka di:
+   https://USERNAME.github.io/sketsa-proyek/
+   (ganti USERNAME dengan nama akun GitHub Anda)
+5. Buka alamat itu sekali di Chrome HP selagi ada internet. Setelah itu
+   aplikasi tetap bisa dibuka walaupun offline.
+
+
+LANGKAH 2 – BUAT APK DI PWABUILDER
+----------------------------------
+1. Buka https://www.pwabuilder.com
+2. Tempel alamat https://USERNAME.github.io/sketsa-proyek/ lalu klik Start.
+3. Pastikan bagian Manifest dan Service Worker sudah dicentang hijau.
+4. Klik "Package for stores" > Android > "Generate Package".
+   Package ID, misalnya: io.github.USERNAME.sketsaproyek
+5. Unduh file zip-nya. Di dalamnya ada:
+   - file .apk          -> untuk langsung dipasang di HP
+   - file .aab          -> kalau nanti mau masuk Play Store
+   - signing.keystore dan signing-key-info.txt
+     -> SIMPAN BAIK-BAIK. Keduanya wajib dipakai lagi
+        untuk memperbarui aplikasi nanti.
+   - assetlinks.json    -> lihat Langkah 3
+
+
+LANGKAH 3 – MENGHILANGKAN BILAH ALAMAT DI ATAS APLIKASI (disarankan)
+--------------------------------------------------------------------
+Tanpa langkah ini APK tetap jalan, tetapi di bagian atasnya akan
+muncul bilah alamat seperti di browser.
+
+Supaya hilang, file assetlinks.json harus ada di:
+  https://USERNAME.github.io/.well-known/assetlinks.json
+
+Caranya:
+1. Buat repository bernama persis: USERNAME.github.io
+   (kalau sudah pernah dibuat untuk aplikasi lain, pakai yang itu).
+2. Di repository itu, buat file .nojekyll (kosong).
+3. Buat file dengan nama: .well-known/assetlinks.json
+   lalu isi dengan isi file assetlinks.json dari PWABuilder.
+   Kalau repository itu sudah punya assetlinks.json untuk aplikasi
+   lain, JANGAN timpa. Gabungkan isinya: tempel bagian { ... } yang baru
+   di dalam tanda [ ] yang sudah ada, dipisahkan dengan koma.
+4. Aktifkan Pages untuk repository itu (Settings > Pages, branch main).
+5. Pasang ulang APK-nya.
+
+
+MEMPERBARUI APLIKASI NANTI
+--------------------------
+- Ganti index.html di GitHub dengan versi baru.
+- Di sw.js, ubah 'sketsa-proyek-v2' menjadi 'sketsa-proyek-v3'
+  (naikkan angkanya setiap kali ada pembaruan) supaya HP
+  mengambil versi terbaru.
+- APK tidak perlu dibuat ulang, karena isinya mengambil dari GitHub Pages.
